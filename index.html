@@ -18,8 +18,9 @@
 #groups .tile{column-gap:12px}.tile-issue-count{flex:none;white-space:nowrap;color:var(--muted);font-size:.78rem;font-weight:500}
 .issue-tile{justify-content:space-between;column-gap:12px}.issue-tile .tile-info{flex:none;white-space:nowrap}#issue-more{margin-top:12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--pink);font:inherit;padding:.4rem .8rem;cursor:pointer}
 .catalog-search{position:relative;max-width:680px}.catalog-search input{min-height:48px;padding-left:15px}.catalog-search input:focus{border-color:var(--pink)}
-.all-updates{font-size:.85rem;flex:none;margin-left:1rem}.recent-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.recent-list li{display:grid;grid-template-columns:3.75rem minmax(0,1fr);gap:.75rem;padding:.68rem .92rem}.recent-list li+li{border-top:1px solid var(--line)}.recent-list time,.recent-list p{color:var(--muted);font-size:.86rem}.recent-list time{font-variant-numeric:tabular-nums}.recent-list p{margin:.16rem 0 0}.issue-results{margin-top:1.1rem}.issue-results h4{margin:0;font-size:1.15rem}.issue-results .zone-en{margin-left:.25rem;color:var(--pink);font-size:.72em;font-weight:750}
-@media(max-width:460px){.recent-list li{grid-template-columns:2.65rem minmax(0,1fr);gap:.45rem;padding:.62rem .68rem}}
+.recent-list{grid-template-columns:repeat(3,minmax(0,1fr))}.recent-tile{display:grid;align-content:center;gap:.12rem}.recent-tile .tile-info{font-size:.78rem;color:var(--muted)}.recent-tile strong{font-size:clamp(.85rem,2.6vw,1.15rem)}
+.issue-results{margin-top:1.1rem}.issue-results h4{margin:0;font-size:1.15rem}.issue-results .zone-en{margin-left:.25rem;color:var(--pink);font-size:.72em;font-weight:750}
+@media(max-width:460px){.recent-list{gap:7px}.recent-tile{padding:8px 9px}}
 </style>
 </head>
 <body>
@@ -34,8 +35,16 @@
 <h2 id="catalog-title" class="sr-only" tabindex="-1">模特与舞团目录</h2><span id="count" class="sr-only" aria-live="polite"></span>
 <div class="catalog-sections">
 <section class="catalog-zone" id="recent-updates" aria-labelledby="recent-title">
-<div class="zone-head"><h3 id="recent-title">最近更新</h3><a class="all-updates" href="https://github.com/dancewiki/dancewiki.github.io/blob/main/updates.md">完整更新日志</a></div>
-<ul id="recent-list" class="recent-list"><li><time datetime="2026-12-09">12-09</time><div><strong>首页布局</strong><p>栏目改为最近更新、搜索、舞团 GROUP、模特专页；分期预览结果直接显示在搜索框下方。</p></div></li><li><time datetime="2026-12-09">12-09</time><div><strong>首页搜索</strong><p>新增分期预览搜索，可按艺名、期数或舞团查找并直达 181 个已有预览页；保留模特和舞团目录搜索。</p></div></li><li><time datetime="2026-12-09">12-09</time><div><strong>舞团排序</strong><p>首页按本站收录期数从多到少显示，期数相同保留原顺序；各舞团的前后跳转与首页同步。</p></div></li></ul>
+<div class="zone-head"><h3 id="recent-title">最近更新</h3></div>
+<!-- 只放最近公开的分期预览链接；同批条目按不同艺名展示。 -->
+<ul id="recent-list" class="grid recent-list">
+<li><a class="tile recent-tile" href="./jingwu-preview.html?pack=27&amp;issue=p159"><strong>子语 4 期</strong><span class="tile-info">精舞社</span></a></li>
+<li><a class="tile recent-tile" href="./jingwu-preview.html?pack=27&amp;issue=p155"><strong>子沫 3 期</strong><span class="tile-info">精舞社</span></a></li>
+<li><a class="tile recent-tile" href="./jingwu-preview.html?pack=26&amp;issue=p152"><strong>允娜 2 期</strong><span class="tile-info">精舞社</span></a></li>
+<li><a class="tile recent-tile" href="./jingwu-preview.html?pack=26&amp;issue=p150"><strong>樱子 4 期</strong><span class="tile-info">精舞社</span></a></li>
+<li><a class="tile recent-tile" href="./jingwu-preview.html?pack=25&amp;issue=p146"><strong>樱桃 4 期</strong><span class="tile-info">精舞社</span></a></li>
+<li><a class="tile recent-tile" href="./jingwu-preview.html?pack=24&amp;issue=p142"><strong>依然 7 期</strong><span class="tile-info">精舞社</span></a></li>
+</ul>
 </section>
 <section class="catalog-zone" id="search-tools" aria-labelledby="search-title">
 <div class="zone-head"><h3 id="search-title">搜索</h3></div>
@@ -159,26 +168,6 @@ $('catalog-search').addEventListener('submit',event=>{
 });
 $('clear').addEventListener('click',()=>{$('search').value='';render();$('search').focus();});
 window.addEventListener('hashchange',route);
-async function refreshRecent(){
-  const response=await fetch('./updates.md');
-  if(!response.ok)return;
-  const text=await response.text(), rows=[];
-  let date='';
-  for(const line of text.split(/\r?\n/)){
-    const heading=line.match(/^## (\d{4}-\d{2}-\d{2})\s*$/);
-    if(heading){date=heading[1];continue;}
-    const entry=line.match(/^- \*\*([^*]+)\*\*[:：]\s*(.+)$/);
-    if(date&&entry)rows.push([date,entry[1],entry[2]]);
-    if(rows.length===3)break;
-  }
-  if(rows.length!==3)return;
-  const items=rows.map(([date,title,summary])=>{
-    const li=document.createElement('li'), stamp=document.createElement('time'), body=document.createElement('div'), name=document.createElement('strong'), desc=document.createElement('p');
-    stamp.dateTime=date;stamp.textContent=date.slice(5);name.textContent=title;desc.textContent=summary.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[\x60*]/g,'');
-    body.append(name,desc);li.append(stamp,body);return li;
-  });
-  $('recent-list').replaceChildren(...items);
-}
-render();route();void refreshRecent().catch(()=>{});
+render();route();
 </script>
 </body></html>

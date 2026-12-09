@@ -58,6 +58,7 @@ function render(){
 }
 function paint(kind,zone,found){
   const items=found.filter(item=>item.kind===kind);
+  if(kind==='groups')items.sort((a,b)=>groupIssueCounts[b.id]-groupIssueCounts[a.id]);
   $(zone+'-count').textContent=items.length+(kind==='names'?' 位':' 个');
   $(zone+'-empty').hidden=items.length!==0;
   $(zone+'-entries').replaceChildren(...items.map(item=>{

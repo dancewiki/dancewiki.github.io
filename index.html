@@ -48,8 +48,8 @@
 </section>
 <section class="catalog-zone" id="search-tools" aria-labelledby="search-title">
 <div class="zone-head"><h3 id="search-title">搜索</h3></div>
-<form class="catalog-search input-row" id="catalog-search" role="search"><label class="sr-only" for="search">搜索模特、舞团或分期</label><input type="search" id="search" placeholder="搜索模特、舞团或分期" autocomplete="off"><button type="button" id="clear" aria-label="清除搜索" hidden>×</button></form>
-<section class="issue-results" id="issue-results" aria-labelledby="issue-title" hidden><div class="zone-head"><h4 id="issue-title" tabindex="-1">分期预览 <span class="zone-en" lang="en">PREVIEW</span></h4><span id="issue-count"></span></div><ul class="grid" id="issue-entries"></ul><button type="button" id="issue-more" hidden>显示更多分期</button></section>
+<form class="catalog-search input-row" id="catalog-search" role="search"><label class="sr-only" for="search">搜索模特、显示分期预览</label><input type="search" id="search" placeholder="搜索模特、显示分期预览" autocomplete="off"><button type="button" id="clear" aria-label="清除搜索" hidden>×</button></form>
+<section class="issue-results" id="issue-results" aria-labelledby="issue-title" hidden><div class="zone-head"><h4 id="issue-title" tabindex="-1">分期预览 <span class="zone-en" lang="en">PREVIEW</span></h4><span id="issue-count"></span></div><p class="empty" id="issue-empty" hidden>没有找到匹配的分期预览。</p><ul class="grid" id="issue-entries"></ul><button type="button" id="issue-more" hidden>显示更多分期</button></section>
 </section>
 <section class="catalog-zone" id="groups" aria-labelledby="group-title"><div class="zone-head"><h3 id="group-title">舞团 <span class="zone-en" lang="en">GROUP</span></h3><span id="group-count" aria-live="polite"></span></div><ul class="grid" id="group-entries"></ul><p class="empty" id="group-empty" hidden>没有匹配的舞团。</p></section>
 <section class="catalog-zone" id="models" aria-labelledby="model-title"><div class="zone-head"><h3 id="model-title">模特专页</h3><span id="model-count" aria-live="polite"></span></div><ul class="grid" id="model-entries"></ul><p class="empty" id="model-empty" hidden>没有匹配的模特。</p></section>
@@ -82,27 +82,28 @@ const issueNormalize=value=>normalize(value).replace(/([零〇一二两三四五
   return all;
 });
 const issueIndex=issuePreviews.map(row=>{
-  const [title,,group,alias]=row; const t=issueNormalize(title), bits=t.match(/^(.*?)(\d+)期$/);
-  const g=normalize(group), a=normalize(alias);
-  return {row,t,model:bits?.[1]??t,number:bits?Number(bits[2]):null,g,a};
+  const [title,,,alias]=row; const t=issueNormalize(title), bits=t.match(/^(.*?)(\d+)期$/);
+  const a=normalize(alias);
+  return {row,t,model:bits?.[1]??t,number:bits?Number(bits[2]):null,a};
 });
 function findIssues(raw){
   const term=issueNormalize(raw);
   if(!term)return [];
   const numbered=term.match(/^(.*?)(\d+)期?$/);
-  return issueIndex.map(({row,t,model,number,g,a})=>{
+  return issueIndex.map(({row,t,model,number,a})=>{
     if(numbered){
       const [,prefix,n]=numbered;
       if(number!==Number(n))return [row,0];
-      const exact=[model,g+model,model+g,a,a+model,g+a].filter(Boolean);
+      const exact=[model,a,a+model,model+a].filter(Boolean);
       return [row,exact.includes(prefix)?3:!prefix||exact.some(x=>x.includes(prefix))?1:0];
     }
-    const keys=[t,model,g,a,g+t,a+t,t+g].filter(Boolean);
+    const keys=[t,model,a,a+t,t+a].filter(Boolean);
     return [row,keys.includes(term)?3:keys.some(x=>x.includes(term))?1:0];
   }).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 }
-function paintIssues(found){
-  $('issue-results').hidden=found.length===0;
+function paintIssues(found,active){
+  $('issue-results').hidden=!active;
+  $('issue-empty').hidden=found.length!==0;
   $('issue-count').textContent=found.length+' 期';
   $('issue-more').hidden=shownIssues>=found.length;
   $('issue-entries').replaceChildren(...found.slice(0,shownIssues).map(([title,href,group])=>{
@@ -112,16 +113,15 @@ function paintIssues(found){
   }));
 }
 function render(){
-  const term=normalize($('search').value);
-  $('clear').hidden=$('search').value.length===0;
-  const found=list.filter(item=>normalize([item.name,...item.aliases,...item.links.flat()].join(' ')).includes(term));
-  const issueTerm=issueNormalize($('search').value);
+  const query=$('search').value, issueTerm=issueNormalize(query), active=Boolean(issueTerm);
+  $('clear').hidden=query.length===0;
   if(lastIssueTerm!==issueTerm){shownIssues=showBatch;lastIssueTerm=issueTerm;}
-  const matchingIssues=findIssues($('search').value);
-  $('count').textContent=(found.length+matchingIssues.length)+' 条';
-  paintIssues(matchingIssues);
-  paint('groups','group',found);
-  paint('names','model',found);
+  const matchingIssues=active?findIssues(query):[];
+  $('recent-updates').hidden=active;
+  $('groups').hidden=active;
+  $('models').hidden=active;
+  $('count').textContent=active?matchingIssues.length+' 期预览':list.length+' 条';
+  paintIssues(matchingIssues,active);
 }
 function paint(kind,zone,found){
   const items=found.filter(item=>item.kind===kind);
@@ -168,6 +168,6 @@ $('catalog-search').addEventListener('submit',event=>{
 });
 $('clear').addEventListener('click',()=>{$('search').value='';render();$('search').focus();});
 window.addEventListener('hashchange',route);
-render();route();
+paint('groups','group',list);paint('names','model',list);render();route();
 </script>
 </body></html>

@@ -16,20 +16,19 @@ export function renderIssueGallery(gallery,title,entries){
   gallery.classList.add('preview-grid');
   const dialog=document.createElement('dialog'), full=document.createElement('img'), bar=document.createElement('div'), counter=document.createElement('output');
   dialog.className='preview-lightbox';dialog.setAttribute('aria-label','预览大图');
-  bar.className='preview-bar';counter.setAttribute('aria-live','polite');
+  bar.className='preview-bar preview-bar-three';counter.setAttribute('aria-live','polite');counter.tabIndex=-1;
   const button=label=>{const el=document.createElement('button');el.type='button';el.textContent=label;return el;};
-  const prev=button('上一张'),next=button('下一张'),close=button('关闭');
-  bar.append(prev,counter,next,close);dialog.append(bar,full);gallery.after(dialog);
+  const prev=button('上一张'),next=button('下一张');
+  bar.append(prev,counter,next);dialog.append(bar,full);gallery.after(dialog);
   let current=0,trigger;
   const show=index=>{
     if(index<0||index>=images.length)return;
     current=index;full.src=images[current].src;full.alt=images[current].alt;
     counter.textContent=(current+1)+' / '+images.length;
     prev.disabled=current===0;next.disabled=current===images.length-1;
-    if((prev.disabled&&document.activeElement===prev)||(next.disabled&&document.activeElement===next))close.focus();
+    if((prev.disabled&&document.activeElement===prev)||(next.disabled&&document.activeElement===next))counter.focus();
   };
   prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
-  close.onclick=()=>dialog.close();
   // The img element fills the row, but object-fit leaves dark space around some photos.
   const onBackground=event=>{
     if(event.target===dialog)return true;
@@ -61,7 +60,7 @@ export function renderIssueGallery(gallery,title,entries){
     frame.className='preview-frame';number.className='preview-number';
     number.setAttribute('aria-hidden','true');number.textContent=String(index+1).padStart(2,'0');
     frame.append(img);tile.append(frame,number);
-    tile.onclick=()=>{trigger=tile;show(index);dialog.showModal();close.focus();};
+    tile.onclick=()=>{trigger=tile;show(index);dialog.showModal();counter.focus();};
     return tile;
   }));
 }

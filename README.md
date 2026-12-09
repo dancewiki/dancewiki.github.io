@@ -9,6 +9,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | [`index.html`](index.html) | 首页、模特与舞团目录、搜索 |
+| `group-*.html`、`group-issues.css` | 各舞团分期目录及共用样式 |
 | [`wangfei.html`](wangfei.html) | 王妃档案：精选图集、艺名表、分期入口、舞团标签 |
 | `wangfei-moli-*.html` | 魔丽舞社「千穗」分期页，如 [千穗 3 期](wangfei-moli-03.html) |
 | `wangfei-jingwu-*.html` | 精舞社「嘉美」分期页，如 [嘉美 1 期](wangfei-jingwu-01.html) |

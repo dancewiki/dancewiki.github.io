@@ -35,7 +35,6 @@
 </section>
 </main>
 <footer class="shell">舞团 Wiki <a href="#title">回到页首 ↑</a></footer>
-<dialog aria-labelledby="detail-title" id="detail"><div class="dialog-inner"><button type="button" aria-label="关闭详情" id="close">×</button><p id="detail-kind" class="eyebrow"></p><h2 id="detail-title"></h2><p id="detail-copy"></p><ul id="detail-list"></ul><p id="model-link" hidden><a href="./wangfei.html">查看王妃专页 ↗</a></p><a id="detail-source">查看原档案来源 ↗</a></div></dialog>
 <script>
 'use strict';
 const groups = ['魔丽舞社','Pink Studio','集美社','Muse522','精舞社','红玫瑰','SPOP','热舞猫','胧月馆','艺舞吧','RockMan','假面舞社','炫舞世家'];
@@ -46,9 +45,7 @@ const list = [
 ];
 const $=id=>document.getElementById(id);
 const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[\s_\-]+/g,'');
-const label=item=>item.kind==='groups'?'舞团':'模特';
-const sourceBase='https://github.com/Remu97/repo-20260507/blob/main/';
-let lastButton=null;
+const groupPages={"g1":"./group-moli.html","g2":"./group-pink.html","g3":"./group-jimeishe.html","g4":"./group-muse522.html","g5":"./group-jingwu.html","g6":"./group-hongmeigui.html","g7":"./group-spop.html","g8":"./group-rewumao.html","g9":"./group-longyueguan.html","g10":"./group-yiwuba.html","g11":"./group-rockman.html","g12":"./group-jiamian.html","g13":"./group-xuanwu.html"};
 function render(){
   const term=normalize($('search').value);
   $('clear').hidden=$('search').value.length===0;
@@ -63,26 +60,14 @@ function paint(kind,zone,found){
   $(zone+'-empty').hidden=items.length!==0;
   $(zone+'-entries').replaceChildren(...items.map(item=>{
     const li=document.createElement('li');
-    const tile=document.createElement(item.id==='qiansui'?'a':'button');
-    if(item.id==='qiansui')tile.href='./wangfei.html';else tile.type='button';
+    const tile=document.createElement('a');
+    tile.href=item.id==='qiansui'?'./wangfei.html':groupPages[item.id];
     tile.className='tile';tile.dataset.id=item.id;
     const name=document.createElement('strong');
     name.textContent=item.name;
     tile.append(name);
-    if(item.id!=='qiansui')tile.addEventListener('click',()=>{lastButton=tile;show(item,true);});
     li.append(tile);return li;
   }));
-}
-function show(item,setHash){
-  $('detail-title').textContent=item.name;
-  $('detail-kind').textContent=label(item);
-  $('detail-copy').textContent=item.links.length?'以下关联保留自原档案，尚未独立核实。':'原目录有这条记录，年份、阵容与状态暂缺可核对来源。';
-  $('detail-list').replaceChildren(...item.links.map(([group,alias])=>{const li=document.createElement('li');li.textContent=group+' · '+alias;return li;}));
-  $('detail-source').href=sourceBase+(item.kind==='groups'?'_sidebar.md':'docs/'+encodeURIComponent('千穗.md'));
-  $('detail-source').hidden=item.kind==='names';
-  $('model-link').hidden=item.links.length===0;
-  if(setHash)history.replaceState(null,'','#entry/'+item.id);
-  if(!$('detail').open)$('detail').showModal();
 }
 function route(){
   let hash=location.hash;
@@ -93,15 +78,11 @@ function route(){
     history.replaceState(null,'','#'+zone);$(zone).scrollIntoView();return;
   }
   const id=hash.startsWith('#entry/')?hash.slice(7):null;
-  const item=list.find(x=>x.id===id);
-  if(item)show(item,false);else if($('detail').open)$('detail').close();
+  if(id&&Object.hasOwn(groupPages,id))location.replace(groupPages[id]);
 }
 $('search').addEventListener('input',render);
 $('header-search').addEventListener('submit',event=>{event.preventDefault();render();$('catalog-title').focus({preventScroll:true});$('catalog').scrollIntoView();});
 $('clear').addEventListener('click',()=>{$('search').value='';render();$('search').focus();});
-$('close').addEventListener('click',()=>$('detail').close());
-$('detail').addEventListener('click',event=>{if(event.target===$('detail'))$('detail').close();});
-$('detail').addEventListener('close',()=>{if(location.hash.startsWith('#entry/'))history.replaceState(null,'','#catalog');lastButton?.focus();});
 window.addEventListener('hashchange',route);
 render();route();
 </script>

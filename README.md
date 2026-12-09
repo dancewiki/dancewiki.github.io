@@ -21,6 +21,7 @@
 
 ## 维护
 
+- 修改舞团分期清单时，同步更新 `index.html` 中 `groupIssueCounts` 的对应数字，与舞团专页的实际条目数一致。
 - 新增期数时，按 `wangfei-舞团缩写-两位期号.html` 命名，更新 `wangfei.html#releases` 的对应入口和图片数量。分期页里的预览图使用压缩版，保留发布内容本身，不放 Drive 原件、私有链接或临时下载文件。
 - 保留已上线的页面地址。王妃档案只有 `/wangfei.html`，旧 `/qiansui.html` 已下线，不恢复跳转。
 - 本地可在仓库根目录运行 `python3 -m http.server 8000` 预览。提交前查首页入口、分期返回、图集浏览，再补记 `updates.md`。提交后在 [Actions](https://github.com/dancewiki/dancewiki.github.io/actions) 检查 Pages 部署并打开公开站验证。

@@ -15,6 +15,7 @@
 @media(max-width:560px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:9px 0 10px}.top nav{grid-row:1;grid-column:2;font-size:.82rem;gap:12px}.header-search{grid-column:1/-1;grid-row:2;margin:0;width:100%}}
 .catalog-zone + .catalog-zone{margin-top:clamp(24px,4vw,48px)}
 #catalog{margin-top:clamp(18px,3vw,34px)}
+#groups .tile{column-gap:12px}.tile-issue-count{flex:none;white-space:nowrap;color:var(--muted);font-size:.78rem;font-weight:500}
 </style>
 </head>
 <body>
@@ -37,7 +38,7 @@
 <footer class="shell">舞团 Wiki <a href="#title">回到页首 ↑</a></footer>
 <script>
 'use strict';
-const groups = ['魔丽舞社','Pink Studio','集美社','Muse522','精舞社','红玫瑰','SPOP','热舞猫','胧月馆','艺舞吧','RockMan','假面舞社','炫舞世家'];
+const groups = ['魔丽舞社','Pink Studio','集美社','Muse522','精舞社','红玫瑰','SPOP','热舞猫','胧月馆','艺舞吧','RockMan','假面舞社','炫舞世家','花漾舞姿'];
 const aliases = [['魔丽舞社','千穗'],['精舞社','嘉美'],['RockMan','王妃'],['假面舞社','No65'],['炫舞世家','格格'],['艺舞吧','王妃']];
 const list = [
   ...groups.map((name,i)=>({id:'g'+(i+1),kind:'groups',name,aliases:name==='Pink Studio'?['Pink_Studio']:[],links:aliases.filter(x=>x[0]===name)})),
@@ -45,7 +46,8 @@ const list = [
 ];
 const $=id=>document.getElementById(id);
 const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[\s_\-]+/g,'');
-const groupPages={"g1":"./group-moli.html","g2":"./group-pink.html","g3":"./group-jimeishe.html","g4":"./group-muse522.html","g5":"./group-jingwu.html","g6":"./group-hongmeigui.html","g7":"./group-spop.html","g8":"./group-rewumao.html","g9":"./group-longyueguan.html","g10":"./group-yiwuba.html","g11":"./group-rockman.html","g12":"./group-jiamian.html","g13":"./group-xuanwu.html"};
+const groupPages={"g1":"./group-moli.html","g2":"./group-pink.html","g3":"./group-jimeishe.html","g4":"./group-muse522.html","g5":"./group-jingwu.html","g6":"./group-hongmeigui.html","g7":"./group-spop.html","g8":"./group-rewumao.html","g9":"./group-longyueguan.html","g10":"./group-yiwuba.html","g11":"./group-rockman.html","g12":"./group-jiamian.html","g13":"./group-xuanwu.html","g14":"./group-huayang.html"};
+const groupIssueCounts=Object.freeze({"g1":222,"g2":239,"g3":381,"g4":126,"g5":163,"g6":109,"g7":0,"g8":134,"g9":0,"g10":45,"g11":27,"g12":0,"g13":0,"g14":229});
 function render(){
   const term=normalize($('search').value);
   $('clear').hidden=$('search').value.length===0;
@@ -66,6 +68,12 @@ function paint(kind,zone,found){
     const name=document.createElement('strong');
     name.textContent=item.name;
     tile.append(name);
+    if(kind==='groups'){
+      const issueCount=document.createElement('span');
+      issueCount.className='tile-issue-count';
+      issueCount.textContent='已有 '+groupIssueCounts[item.id]+' 期';
+      tile.append(issueCount);
+    }
     li.append(tile);return li;
   }));
 }

@@ -2,10 +2,10 @@
 import base64, hashlib, json, re, shutil
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from lxml import html
+from html_legacy import read
 
 def parse(path):
-    return html.parse(str(path))
+    return read(path)
 def content(node):
     return ' '.join(node.text_content().split())
 def save(path, value):
@@ -28,7 +28,7 @@ def pictures(group, ident, images):
     return result
 
 home=parse('index.html')
-script=home.xpath('//script')[0].text
+script=next(home.walk('script')).text_content()
 def array(name):
     return json.loads(re.search(rf'^const {name}=(\[.*\]);$',script,re.M)[1])
 def obj(name, prefix=''):
@@ -36,7 +36,7 @@ def obj(name, prefix=''):
 counts=obj('groupIssueCounts','Object.freeze(')
 old_paths=obj('groupPages')
 search={r[1].removeprefix('./').replace('?from=jingwu',''):r for r in array('issuePreviews')}
-recent=[x.get('href').removeprefix('./') for x in home.xpath('//*[@id="recent-list"]//a')]
+recent=[x.get('href').removeprefix('./') for x in next(home.walk(id='recent-list')).walk('a')]
 groups=[]
 source={}
 targets={}
@@ -51,15 +51,15 @@ for serial,(gid,old_path) in enumerate(old_paths.items(),1):
     gp=Path(old_path)
     g=gp.stem[6:]
     group_doc=parse(gp)
-    items=group_doc.xpath('//main/section//li')
-    name=content(group_doc.xpath('//h1')[0])
+    items=list(next(next(group_doc.walk('main')).walk('section')).walk('li'))
+    name=content(next(group_doc.walk('h1')))
     assert len(items)==counts[gid], (g,len(items),counts[gid])
-    desc=group_doc.xpath('//meta[@name="description"]/@content')
+    desc=[node.get('content') for node in group_doc.walk('meta',name='description')]
     groups.append(dict(id=g,name=name,description=desc[0] if desc else '',order=serial))
     rows=[]
     for pos,item in enumerate(items,1):
         label=content(item)
-        link=item.xpath('.//a/@href')
+        link=[node.get('href') for node in item.walk('a')]
         key=link[0].removeprefix('./') if link else ''
         if key.startswith('wangfei-'): key=urlsplit(key).path
         title=label
@@ -67,16 +67,16 @@ for serial,(gid,old_path) in enumerate(old_paths.items(),1):
         ident=f'entry-{pos:03}'
         if g in ('queen','shaji') and key:
             page=parse(key)
-            gallery=page.xpath('//*[@id="preview-gallery"]')[0]
+            gallery=next(page.walk(id='preview-gallery'))
             ident=gallery.get('data-issue')
             if g=='shaji': ident=str(int(ident))
             imgs=remaining_packs.pop((g,gallery.get('data-pack'),gallery.get('data-issue')))
-            title=content(page.xpath('//h1')[0])
+            title=content(next(page.walk('h1')))
         elif key.startswith('wangfei-'):
             page=parse(key)
-            title=content(page.xpath('//h1')[0])
+            title=content(next(page.walk('h1')))
             ident=('qiansui-' if g=='moli' else 'jiamei-')+str(int(Path(key).stem.rsplit('-',1)[1]))
-            for image in page.xpath('//main//img[@src]'):
+            for image in [node for node in next(page.walk('main')).walk('img') if node.get('src')]:
                 prefix,payload=image.get('src').split(',',1)
                 assert prefix=='data:image/webp;base64'
                 imgs.append([image.get('width'),image.get('height'),payload,image.get('alt')])
@@ -113,21 +113,22 @@ def model_img(image):
     desc.update(width=int(desc['width']),height=int(desc['height']),src='images/models/wangfei/'+Path(image.get('src')).name)
     assert Path(desc['src']).is_file()
     return desc
-model=dict(id='wangfei',name=content(profile.xpath('//h1')[0]),portrait=model_img(profile.xpath('//aside//img')[0]),aliases=[],featured=[])
-for tr in profile.xpath('//*[@id="aliases"]//tr[td]'):
-    g, alias, status=[content(td) for td in tr.xpath('./td|./th')]
+model=dict(id='wangfei',name=content(next(profile.walk('h1'))),portrait=model_img(next(next(profile.walk('aside')).walk('img'))),aliases=[],featured=[])
+for tr in [row for row in next(profile.walk(id='aliases')).walk('tr') if row.find('td') is not None]:
+    g, alias, status=[content(td) for td in [c for c in tr.children if not isinstance(c,str) and c.tag in ('th','td')]]
     row=dict(group=names[g],name=alias)
     if not re.match(r'^\d+ 期$',status): row['emptyLabel']=status
     model['aliases'].append(row)
-for f in profile.xpath('//figure[figcaption]'):
+for f in [f for f in profile.walk('figure') if f.find('figcaption') is not None]:
     c=f.find('figcaption')
     row=dict(image=model_img(f.find('img')),caption=content(c))
-    refs=c.xpath('.//a/@href')
+    refs=[node.get('href') for node in c.walk('a')]
     if refs: row['issue']=targets[refs[0].removeprefix('./')]
     model['featured'].append(row)
-model['tagOrder']=[Path(a.get('href')).stem[6:] for a in profile.xpath('//footer//a[starts-with(text(),"#")]')]
-model['issues']=[targets[a.get('href').removeprefix('./')] for a in profile.xpath('//*[@id="releases"]//li/a')]
-for a,t in zip(profile.xpath('//*[@id="releases"]//li/a'),model['issues'],strict=True):
+model['tagOrder']=[Path(a.get('href')).stem[6:] for a in [a for a in next(profile.walk('footer')).walk('a') if content(a).startswith('#')]]
+release_links=[a for li in next(profile.walk(id='releases')).walk('li') for a in li.walk('a')]
+model['issues']=[targets[a.get('href').removeprefix('./')] for a in release_links]
+for a,t in zip(release_links,model['issues'],strict=True):
     row=next(x for x in source.values() if x['id']==t['issue'] and x['images'][0]['src'].split('/')[1]==t['group'])
     assert int(re.search(r'(\d+) 张预览图',content(a))[1])==len(row['images'])
 assert len(model['featured'])==11 and len(model['aliases'])==6 and len(model['issues'])==22

@@ -19,9 +19,7 @@ jobs:
           git clone --depth 1 --branch refactor/data-driven "https://github.com/$GITHUB_REPOSITORY.git" archive
           cd archive
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python3 -m venv "$RUNNER_TEMP/archive-migration"
-          "$RUNNER_TEMP/archive-migration/bin/python" -m pip install --quiet lxml==5.4.0
-          "$RUNNER_TEMP/archive-migration/bin/python" .refactor-next/migrate.py
+          python3 .refactor-next/migrate.py
           cp -a .refactor-next/site/. .
           python3 tests/verify_data.py
           rm -rf .refactor-next

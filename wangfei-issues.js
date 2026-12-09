@@ -1,3 +1,8 @@
+const moliCatalogLink=document.querySelector('.top a[href^="./wangfei.html#moli-"]');
+if(moliCatalogLink){
+  moliCatalogLink.href='./group-moli.html';
+  moliCatalogLink.textContent='返回魔丽舞社';
+}
 const issueGroupLabel=document.querySelector('.kicker > span');
 if(issueGroupLabel){
   issueGroupLabel.textContent=issueGroupLabel.textContent.split('·',1)[0].trim();

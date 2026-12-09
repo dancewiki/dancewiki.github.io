@@ -1,0 +1,9 @@
+# Local drafts, private originals and temporary files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+/_private/
+/originals/
+/scratch/
+/source-downloads/

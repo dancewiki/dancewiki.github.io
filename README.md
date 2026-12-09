@@ -21,6 +21,7 @@
 
 ## 维护
 
+- Queen 的每期独立页面为 queen-三位编号.html，包括旧标 King8 Club 的记录；图片由 queen-previews-*.json 按需加载，期数顺序以 group-queen.html 为准。
 - Muse522 预览由 `muse522-preview.html` 按需读取 `muse522-previews-*.json`，期数顺序以 `group-muse522.html` 为准。
 - 更新首页「最近更新」时，在 `index.html` 的 `#recent-list` 保留 6 条最近公开且可直接打开的分期预览；不放改版日志。
 - 新发布分期预览时，把标题、相对链接和舞团名同步到 `index.html` 的 `issuePreviews`，同一分期只收一次。只记录目录中已有独立预览页的期数。

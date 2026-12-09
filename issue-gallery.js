@@ -30,6 +30,26 @@ export function renderIssueGallery(gallery,title,entries){
   };
   prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1);
   close.onclick=()=>dialog.close();
+  // The img element fills the row, but object-fit leaves dark space around some photos.
+  const onBackground=event=>{
+    if(event.target===dialog)return true;
+    if(event.target!==full||!full.naturalWidth||!full.naturalHeight)return false;
+    const box=full.getBoundingClientRect();
+    const scale=Math.min(box.width/full.naturalWidth,box.height/full.naturalHeight);
+    const padX=(box.width-full.naturalWidth*scale)/2;
+    const padY=(box.height-full.naturalHeight*scale)/2;
+    return event.clientX<box.left+padX||event.clientX>box.right-padX
+      ||event.clientY<box.top+padY||event.clientY>box.bottom-padY;
+  };
+  let startedOnBackground=false;
+  dialog.addEventListener('pointerdown',event=>{
+    startedOnBackground=event.isPrimary&&event.button===0&&onBackground(event);
+  });
+  dialog.addEventListener('pointercancel',()=>{startedOnBackground=false;});
+  dialog.addEventListener('click',event=>{
+    if(startedOnBackground&&onBackground(event))dialog.close();
+    startedOnBackground=false;
+  });
   dialog.addEventListener('close',()=>{full.removeAttribute('src');trigger?.focus();});
   dialog.addEventListener('keydown',event=>{
     if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;

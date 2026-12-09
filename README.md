@@ -21,6 +21,7 @@
 
 ## 维护
 
+- 新发布分期预览时，把标题、相对链接和舞团名同步到 `index.html` 的 `issuePreviews`，同一分期只收一次。只记录目录中已有独立预览页的期数。
 - 修改舞团分期清单时，同步更新 `index.html` 中 `groupIssueCounts` 的对应数字，与舞团专页的实际条目数一致。
 - 新增期数时，按 `wangfei-舞团缩写-两位期号.html` 命名，更新 `wangfei.html#releases` 的对应入口和图片数量。分期页里的预览图使用压缩版，保留发布内容本身，不放 Drive 原件、私有链接或临时下载文件。
 - 保留已上线的页面地址。王妃档案只有 `/wangfei.html`，旧 `/qiansui.html` 已下线，不恢复跳转。

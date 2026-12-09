@@ -14,6 +14,7 @@
 .top{gap:18px}.top .brand{flex:none}.top nav{white-space:nowrap}.header-search{flex:0 1 245px;margin-left:auto;position:relative;min-width:0}.header-search input{padding-right:33px;min-height:38px}.header-search input::-webkit-search-cancel-button{display:none}.header-search button{position:absolute;right:3px;top:3px;bottom:3px;padding:0 10px;background:transparent;border:0;font-size:1.1rem;color:var(--muted)}
 @media(max-width:560px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:9px 0 10px}.top nav{grid-row:1;grid-column:2;font-size:.82rem;gap:12px}.header-search{grid-column:1/-1;grid-row:2;margin:0;width:100%}}
 .catalog-zone + .catalog-zone{margin-top:clamp(24px,4vw,48px)}
+#catalog{margin-top:clamp(18px,3vw,34px)}
 </style>
 </head>
 <body>
@@ -25,7 +26,7 @@
 <div class="poster" aria-hidden="true"><span class="folio">VOL. 01<br>STAGE INDEX</span><b>舞</b><span class="footmark">WIKI / INDEX</span></div>
 </section>
 <section id="catalog" aria-labelledby="catalog-title">
-<div class="sect-head"><div><p class="eyebrow">01 / CATALOG</p><h2 id="catalog-title" tabindex="-1">查阅目录</h2></div><span id="count" aria-live="polite"></span></div>
+<h2 id="catalog-title" class="sr-only" tabindex="-1">模特与舞团目录</h2><span id="count" class="sr-only" aria-live="polite"></span>
 <div class="catalog-sections">
 <section class="catalog-zone" id="models" aria-labelledby="model-title"><div class="zone-head"><h3 id="model-title">模特</h3><span id="model-count" aria-live="polite"></span></div><ul class="grid" id="model-entries"></ul><p class="empty" id="model-empty" hidden>没有匹配的模特。</p></section>
 <section class="catalog-zone" id="groups" aria-labelledby="group-title"><div class="zone-head"><h3 id="group-title">舞团</h3><span id="group-count" aria-live="polite"></span></div><ul class="grid" id="group-entries"></ul><p class="empty" id="group-empty" hidden>没有匹配的舞团。</p></section>

@@ -21,6 +21,7 @@
 
 ## 维护
 
+- 纱姬分期页使用 shaji-两位编号.html；预览图按需从 shaji-previews-*.json 读取，54姬对应 RM允熙。
 - Queen 的每期独立页面为 queen-三位编号.html，包括旧标 King8 Club 的记录；图片由 queen-previews-*.json 按需加载，期数顺序以 group-queen.html 为准。
 - Muse522 预览由 `muse522-preview.html` 按需读取 `muse522-previews-*.json`，期数顺序以 `group-muse522.html` 为准。
 - 更新首页「最近更新」时，在 `index.html` 的 `#recent-list` 保留 6 条最近公开且可直接打开的分期预览；不放改版日志。

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131116">
+  <meta name="description" content="按舞团和模特浏览的中文舞团档案。">
+  <title>中文舞团档案｜舞团 Wiki</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body data-page="index" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell mast">
+      <a class="brand" href="./"><b aria-hidden="true">舞</b> 舞团 Wiki</a>
+      <nav aria-label="主导航"><a id="catalog-link" href="./#catalog">返回目录</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <noscript><p>请启用 JavaScript 浏览舞团档案。</p></noscript>
+    <p id="loading" role="status">正在载入档案…</p>
+    <p id="error" role="alert" hidden></p>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DANCE GROUP ARCHIVE / 中文档案</p>
+        <h1>舞团档案</h1>
+        <p class="lede">从一个团名，找到它的条目与模特资料。</p>
+        <a class="primary" href="#catalog">浏览目录 ↘</a>
+      </div>
+      <div class="poster" aria-hidden="true"><small>GROUP INDEX</small><b>舞</b><small>WIKI / INDEX</small></div>
+    </section>
+    <div id="catalog" tabindex="-1">
+      <section class="zone" id="recent" hidden><h2>最近更新</h2><ul class="cards recent" id="recent-list"></ul></section>
+      <section class="zone" id="search-section" hidden>
+        <h2>搜索</h2>
+        <form class="filter" role="search" id="home-search">
+          <label class="sr-only" for="search">搜索模特、显示分期预览</label>
+          <input type="search" id="search" placeholder="搜索模特、显示分期预览" autocomplete="off">
+          <button type="button" id="clear-search" aria-label="清除搜索" hidden>×</button>
+        </form>
+        <section id="results" class="results" hidden>
+          <div class="section-head"><h3>分期预览 <small>PREVIEW</small></h3><span role="status" id="result-count"></span></div>
+          <ul class="cards" id="result-list"></ul>
+          <p id="result-empty" hidden>没有匹配的分期预览。</p>
+          <button type="button" class="button" id="more" hidden>查看更多</button>
+        </section>
+      </section>
+      <section class="zone" id="groups" hidden>
+        <div class="section-head"><h2>舞团 <small>GROUP</small></h2><span id="group-total"></span></div>
+        <ul class="cards" id="group-list"></ul>
+      </section>
+      <section class="zone" id="models" hidden>
+        <div class="section-head"><h2>模特专页 <small>MODEL</small></h2><span id="model-total"></span></div>
+        <ul class="cards" id="model-list"></ul>
+      </section>
+    </div>
+  </main>
+  <footer class="shell site-footer" id="footer"><span>舞团 Wiki</span><a href="#top">回到页首 ↑</a></footer>
+</body>
+</html>

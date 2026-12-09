@@ -1,34 +1,51 @@
 # 舞团 Wiki
 
-[浏览网站](https://dancewiki.github.io/) · [王妃档案](https://dancewiki.github.io/wangfei.html) · [分期目录](https://dancewiki.github.io/wangfei.html#releases) · [更新日志](updates.md)
+[公开站点](https://dancewiki.github.io/) · [王妃档案](model.html?id=wangfei) · [更新日志](updates.md)
 
-本站由此仓库的 `main` 分支根目录直接发布到 GitHub Pages，不需要构建，也不跳转到旧站。
+纯静态中文舞团档案。GitHub Pages 的发布源是 `main` 分支根目录，直接提供 HTML、CSS、JavaScript、JSON 和图片。无需 Node、Webpack、Jekyll 或其他构建步骤。请用 HTTP 预览；直接双击打开 `file://` 无法读取模块与 JSON。
 
-## 文件怎么找
+## 页面与数据
 
-| 文件 | 内容 |
+| 路径 | 用途 |
 | --- | --- |
-| [`index.html`](index.html) | 首页、模特与舞团目录、搜索 |
-| `group-*.html`、`group-issues.css` | 各舞团分期目录及共用样式 |
-| [`wangfei.html`](wangfei.html) | 王妃档案：精选图集、艺名表、分期入口、舞团标签 |
-| `wangfei-moli-*.html` | 魔丽舞社「千穗」分期页，如 [千穗 3 期](wangfei-moli-03.html) |
-| `wangfei-jingwu-*.html` | 精舞社「嘉美」分期页，如 [嘉美 1 期](wangfei-jingwu-01.html) |
-| [`wangfei-issues.css`](wangfei-issues.css)、[`wangfei-issues.js`](wangfei-issues.js) | 分期页共用样式、大图浏览 |
-| `qiansui-preview-*.webp`、`wangfei-*.webp` | 档案页精选预览和头像；`qiansui-preview` 是现用图片的文件名前缀，不是旧网址 |
-| [`updates.md`](updates.md) | 已上线的变更，按北京时间倒序记录 |
+| `index.html` | 首页：最近 6 期、即时搜索、舞团目录、模特入口 |
+| `group.html?id=shaji` | 舞团目录，支持按艺名或期号筛选 |
+| `issue.html?g=shaji&id=56` | 分期图集、大图灯箱、相邻分期 |
+| `model.html?id=wangfei` | 模特档案、精选轮播、跨团艺名、已公开分期 |
+| `assets/css/site.css` | 深色玫粉主题、站点布局和骨架屏 |
+| `assets/js/` | `data.js` 读取与关联、`app.js` 渲染、`gallery.js` 图集交互 |
+| `data/groups.json` | 舞团 ID、名称、简介、同数量时的排序 |
+| `data/issues/<group-id>.json` | 每团的有序分期数组和公开图片路径 |
+| `data/models.json` | 模特资料、各团艺名、头像与精选图 |
+| `images/<group-id>/<issue-id>/`、`images/models/<model-id>/` | 公开静态图片 |
 
-目前公开了王妃的 **22 个分期页、281 张分期预览图**。档案上方的精选图集独立维护，不等同于分期目录。
+舞团按记录数由多至少排列，同数量按 `order`。目录计入仅有资料、尚无图的期数；这类记录不会进入首页搜索或最近更新。最近更新按公开图集的 `publishedAt` 取前 6 条，迁移前未记录发布时间的旧图集使用一次性 `legacyReleaseOrder` 保留原顺序。首页搜索、统计和相邻导航均直接由源数据推导，无需额外搜索索引。舞团或模特入口的翻期顺序随对应目录数据变化，不跨越无图条目。旧 `wangfei.html` 保留到新档案的跳转；其余旧的重复页面已在本分支清除。
 
-## 维护
+## 日常维护
 
-- 纱姬分期页使用 shaji-两位编号.html；预览图按需从 shaji-previews-*.json 读取，54姬对应 RM允熙。
-- Queen 的每期独立页面为 queen-三位编号.html，包括旧标 King8 Club 的记录；图片由 queen-previews-*.json 按需加载，期数顺序以 group-queen.html 为准。
-- Muse522 预览由 `muse522-preview.html` 按需读取 `muse522-previews-*.json`，期数顺序以 `group-muse522.html` 为准。
-- 更新首页「最近更新」时，在 `index.html` 的 `#recent-list` 保留 6 条最近公开且可直接打开的分期预览；不放改版日志。
-- 新发布分期预览时，把标题、相对链接和舞团名同步到 `index.html` 的 `issuePreviews`，同一分期只收一次。只记录目录中已有独立预览页的期数。
-- 修改舞团分期清单时，同步更新 `index.html` 中 `groupIssueCounts` 的对应数字，与舞团专页的实际条目数一致。
-- 新增期数时，按 `wangfei-舞团缩写-两位期号.html` 命名，更新 `wangfei.html#releases` 的对应入口和图片数量。分期页里的预览图使用压缩版，保留发布内容本身，不放 Drive 原件、私有链接或临时下载文件。
-- 保留已上线的页面地址。王妃档案只有 `/wangfei.html`，旧 `/qiansui.html` 已下线，不恢复跳转。
-- 本地可在仓库根目录运行 `python3 -m http.server 8000` 预览。提交前查首页入口、分期返回、图集浏览，再补记 `updates.md`。提交后在 [Actions](https://github.com/dancewiki/dancewiki.github.io/actions) 检查 Pages 部署并打开公开站验证。
+1. **新增舞团**：在 `data/groups.json` 加入 `id`、`name`、`description`、`order`，并创建 `data/issues/<id>.json`（没有期数就填 `[]`）。舞团 ID 用小写英数字和连字符。无需改首页。
+2. **新增分期**：只在对应的 `data/issues/<group-id>.json` 增一项，插在预期的翻期位置。只有目录没有图时可先写 `id`、`title`，不写 `images`。要公开图集，把已获准公开的预览文件放到 `images/<group-id>/<issue-id>/`，填入图片路径、宽高和实际公开时间。分期 ID 在团内唯一、区分大小写，发布后不要改；`001` 和 `1` 是不同 ID。不要存 Drive 私有链接、签名下载地址或原件。
+3. **新增模特**：在 `data/models.json` 加入档案与 `aliases`，头像和精选图放 `images/models/<model-id>/`。分期可通过 `artist` 与该团唯一、完全匹配的艺名自动关联；重名或需要人工核对时写 `model` 为已确认的模特 ID，且该舞团需出现在档案的艺名表里。模特页反查分期，跨团不重复录入期数。精选图的关联分期可填 `issue: {"group":"...","issue":"..."}`。
 
-[原仓库与历史档案](https://github.com/Remu97/repo-20260507)
+分期示例（示意，不是已发布内容）：
+
+```json
+{
+  "id": "example-01",
+  "title": "艺名 1 期",
+  "artist": "艺名",
+  "publishedAt": "2026-12-09T20:00:00+08:00",
+  "images": [{"src":"images/example/example-01/001.webp","width":480,"height":640}]
+}
+```
+
+可选字段：`label` 覆盖目录显示名（不影响图集标题）；`keywords` 加入搜索用的旧名或简写；图片的 `alt` 覆盖自动描述。模特档案最小结构：`{"id":"example","name":"示例","aliases":[{"group":"example","name":"艺名"}]}`。可加 `portrait`，与分期图片同格式；`featured` 每项含 `image`、`caption`，以及可选的 `issue`；`tagOrder` 用于声明页脚标签顺序。
+
+## 本地验证
+
+```sh
+python3 tests/verify_data.py
+python3 -m http.server 8000
+```
+
+打开 <http://localhost:8000/>，检查首页搜索、舞团筛选、分期翻图与空白关闭，以及模特档案的来回跳转。可选端到端回归需要 Python Playwright 和 Chromium（仅用于测试，部署不需要）：`python3 tests/browser_smoke.py`。在更新 `updates.md` 后，先提分支审查，再部署到 Pages；合并后到 [GitHub Actions](https://github.com/dancewiki/dancewiki.github.io/actions) 查看部署状态。

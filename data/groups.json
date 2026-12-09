@@ -1,0 +1,98 @@
+[
+  {
+    "id": "moli",
+    "name": "魔丽舞社",
+    "description": "",
+    "order": 1
+  },
+  {
+    "id": "pink",
+    "name": "Pink Studio",
+    "description": "",
+    "order": 2
+  },
+  {
+    "id": "jimeishe",
+    "name": "集美社",
+    "description": "",
+    "order": 3
+  },
+  {
+    "id": "muse522",
+    "name": "Muse522",
+    "description": "",
+    "order": 4
+  },
+  {
+    "id": "jingwu",
+    "name": "精舞社",
+    "description": "",
+    "order": 5
+  },
+  {
+    "id": "hongmeigui",
+    "name": "红玫瑰",
+    "description": "",
+    "order": 6
+  },
+  {
+    "id": "spop",
+    "name": "SPOP",
+    "description": "",
+    "order": 7
+  },
+  {
+    "id": "rewumao",
+    "name": "热舞猫",
+    "description": "",
+    "order": 8
+  },
+  {
+    "id": "longyueguan",
+    "name": "胧月馆",
+    "description": "",
+    "order": 9
+  },
+  {
+    "id": "yiwuba",
+    "name": "艺舞吧",
+    "description": "",
+    "order": 10
+  },
+  {
+    "id": "rockman",
+    "name": "RockMan",
+    "description": "",
+    "order": 11
+  },
+  {
+    "id": "jiamian",
+    "name": "假面舞社",
+    "description": "",
+    "order": 12
+  },
+  {
+    "id": "xuanwu",
+    "name": "炫舞世家",
+    "description": "",
+    "order": 13
+  },
+  {
+    "id": "huayang",
+    "name": "花漾舞姿",
+    "description": "",
+    "order": 14
+  },
+  {
+    "id": "shaji",
+    "name": "纱姬舞团",
+    "description": "",
+    "order": 15
+  },
+  {
+    "id": "queen",
+    "name": "Queen",
+    "description": "",
+    "order": 16
+  }
+]

@@ -58,7 +58,7 @@ main { padding-block:clamp(25px,5vw,52px); min-height:55vh }
 a.card-main:hover { background:var(--panel-hover); border-radius:7px }
 .group-issues { grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr)) }
 .group-issues .card>.tag { align-self:flex-start; margin:0 .5rem .5rem }
-.cards.recent { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.cards.recent { grid-template-columns:repeat(5,minmax(0,1fr)) }
 .recent .card-main { display:grid; align-content:center; gap:.12rem }
 .recent .card-main strong { font-size:clamp(.84rem,2.5vw,1.14rem) }
 .filter { position:relative; max-width:680px; margin-bottom:12px }
@@ -107,7 +107,8 @@ a.card-main:hover { background:var(--panel-hover); border-radius:7px }
 .carousel-controls button { min-width:42px; font-size:1.35rem; line-height:1 }
 .carousel-stage { touch-action:pan-y }
 .carousel-stage figure { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel) }
-.carousel-stage .photo { aspect-ratio:4/3; max-height:68dvh }
+.carousel-stage .photo { width:100%; aspect-ratio:4/3; max-height:68dvh }
+.carousel-stage .photo img { position:absolute; inset:0; object-position:center }
 .carousel-stage figcaption { padding:.55rem .75rem; text-align:center }
 .aliases-table { border-collapse:collapse; width:100%; text-align:left }
 .aliases-table th,.aliases-table td { padding:.48rem .65rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
@@ -125,7 +126,9 @@ a.card-main:hover { background:var(--panel-hover); border-radius:7px }
 @media(max-width:460px) {
   .shell { width:calc(100% - 28px) }
   .cards.recent { gap:6px }
-  .recent .card-main { padding:.45rem }
+  .recent .card-main { padding:.4rem .32rem }
+  .recent .card-main strong { font-size:.8rem }
+  .recent .card-main small { font-size:.72rem }
   .group-issues { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 @media(prefers-reduced-motion:reduce) { .photo.loading { animation:none } }

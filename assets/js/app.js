@@ -86,7 +86,7 @@ async function showHome() {
     $('model-list').append(card(model.name, modelURL(model.id), aliases.join(' / ')));
   }
   const toCard = ({group,issue}) => card(issueLabel(issue), issueURL(group.id,issue.id), group.name);
-  $('recent-list').append(...index.slice().sort(newest).slice(0,6).map(toCard));
+  $('recent-list').append(...index.slice().sort(newest).slice(0,10).map(toCard));
   for (const id of ['recent','groups','models','search-section']) $(id).hidden = false;
   const input = $('search');
   let limit = 24, found = [];

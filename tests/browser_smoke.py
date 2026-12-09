@@ -33,7 +33,8 @@ with sync_playwright() as playwright:
 
     open_path('', '#groups')
     expect(desktop.locator('#group-list a')).to_have_count(16)
-    expect(desktop.locator('#recent-list li')).to_have_count(6)
+    expect(desktop.locator('#recent-list li')).to_have_count(10)
+    assert desktop.locator('#recent-list').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==5
     assert '57姬' in desktop.locator('#recent-list li').first.inner_text()
     expected = {'小唯':'小唯', '千穗':'千穗', '王妃':'嘉美', '千穗三期':'千穗 3 期'}
     for term, title in expected.items():
@@ -108,6 +109,17 @@ with sync_playwright() as playwright:
     expect(desktop.locator('.footer-tags a')).to_have_count(6)
     expect(desktop.locator('.carousel figcaption')).to_contain_text('美人御')
     loaded(desktop,'.carousel img')
+    for _ in range(3):
+        desktop.get_by_role('button',name='下一张精选图').click()
+    expect(desktop.locator('.carousel output')).to_have_text('4 / 11')
+    loaded(desktop,'.carousel img')
+    assert desktop.locator('.carousel-stage').evaluate('''stage=>{
+        const frame=stage.querySelector('figure').getBoundingClientRect();
+        const image=stage.querySelector('img').getBoundingClientRect();
+        return Math.abs(frame.left+frame.width/2-image.left-image.width/2)<1;
+    }''')
+    for _ in range(3):
+        desktop.get_by_role('button',name='上一张精选图').click()
     desktop.get_by_role('button',name='上一张精选图').click()
     expect(desktop.locator('.carousel output')).to_have_text('11 / 11')
     desktop.get_by_role('button',name='下一张精选图').click()
@@ -119,7 +131,8 @@ with sync_playwright() as playwright:
 
     mobile = browser.new_page(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
     open_path('', '#recent-list', mobile)
-    assert mobile.locator('#recent-list').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==3
+    expect(mobile.locator('#recent-list li')).to_have_count(10)
+    assert mobile.locator('#recent-list').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==5
     open_path('issue.html?g=shaji&id=56', '#view', mobile)
     mobile.locator('.preview-tile').first.tap()
     expect(mobile.locator('.lightbox')).to_be_visible()

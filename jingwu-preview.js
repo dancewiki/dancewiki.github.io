@@ -1,3 +1,4 @@
+import {showIssuePager} from "./jingwu-issue-pager.js";
 'use strict';
 const params=new URLSearchParams(location.search), pack=params.get('pack')??'', issue=params.get('issue')??'';
 const title=document.getElementById('preview-title'), state=document.getElementById('preview-state'), gallery=document.getElementById('preview-gallery');
@@ -14,4 +15,4 @@ async function show(){
   });
   gallery.replaceChildren(...cards);state.textContent='';
 }
-show().catch(()=>{state.textContent='暂时无法加载这期的预览图。你可以返回目录重试。';});
+show().then(()=>{void showIssuePager(document.getElementById('preview-pager')).catch(()=>{});}).catch(()=>{state.textContent='暂时无法加载这期的预览图。你可以返回目录重试。';});

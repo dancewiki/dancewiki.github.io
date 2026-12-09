@@ -59,7 +59,7 @@ function render(){
 }
 function paint(kind,zone,found){
   const items=found.filter(item=>item.kind===kind);
-  $(zone+'-count').textContent=items.length+' 条';
+  $(zone+'-count').textContent=items.length+(kind==='names'?' 位':' 个');
   $(zone+'-empty').hidden=items.length!==0;
   $(zone+'-entries').replaceChildren(...items.map(item=>{
     const li=document.createElement('li');

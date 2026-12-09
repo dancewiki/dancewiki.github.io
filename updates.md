@@ -4,6 +4,7 @@
 
 ## 2026-12-09
 
+- **首页目录**：所有设备改为「舞团」在上、「模特」在下，两区同时显示；保留统一搜索与千穗专页入口。
 - **千穗专页**：新增 [千穗模特档案](https://dancewiki.github.io/qiansui.html)，整理五组期数共 10 条；「艺舞吧王妃」标为待核实，原始预览图未公开。
 - **主站直接托管**：在 [dancewiki.github.io](https://dancewiki.github.io/) 直接浏览舞团 Wiki，不再跳转；原网址仍可使用。
 - **短地址**：新增 [dancewiki.github.io](https://dancewiki.github.io/) 作为舞团 Wiki 的入口，自动跳转到现有站点；原仓库和网址不变。

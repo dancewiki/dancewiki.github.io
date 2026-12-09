@@ -1,0 +1,175 @@
+[
+  {
+    "id": "wangfei",
+    "name": "王妃",
+    "portrait": {
+      "alt": "王妃档案头像",
+      "width": 270,
+      "height": 270,
+      "src": "images/models/wangfei/wangfei-portrait-qiansui-03.webp"
+    },
+    "aliases": [
+      {
+        "group": "moli",
+        "name": "千穗"
+      },
+      {
+        "group": "jingwu",
+        "name": "嘉美"
+      },
+      {
+        "group": "rockman",
+        "name": "王妃",
+        "emptyLabel": "暂无分期页"
+      },
+      {
+        "group": "xuanwu",
+        "name": "格格",
+        "emptyLabel": "暂无分期页"
+      },
+      {
+        "group": "jiamian",
+        "name": "No65",
+        "emptyLabel": "暂无分期页"
+      },
+      {
+        "group": "yiwuba",
+        "name": "王妃",
+        "emptyLabel": "暂无预览图"
+      }
+    ],
+    "featured": [
+      {
+        "image": {
+          "alt": "王妃的抖音主页截图",
+          "width": 1280,
+          "height": 1072,
+          "src": "images/models/wangfei/wangfei-douyin.webp"
+        },
+        "caption": "抖音👑美人御👑王妃"
+      },
+      {
+        "image": {
+          "alt": "魔丽舞社千穗3期 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-01.webp"
+        },
+        "caption": "魔丽舞社千穗3期",
+        "issue": {
+          "group": "moli",
+          "issue": "qiansui-3"
+        }
+      },
+      {
+        "image": {
+          "alt": "魔丽舞社千穗4期 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-02.webp"
+        },
+        "caption": "魔丽舞社千穗4期",
+        "issue": {
+          "group": "moli",
+          "issue": "qiansui-4"
+        }
+      },
+      {
+        "image": {
+          "alt": "魔丽舞社千穗6期 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-03.webp"
+        },
+        "caption": "魔丽舞社千穗6期",
+        "issue": {
+          "group": "moli",
+          "issue": "qiansui-6"
+        }
+      },
+      {
+        "image": {
+          "alt": "魔丽舞社千穗19期 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-04.webp"
+        },
+        "caption": "魔丽舞社千穗19期",
+        "issue": {
+          "group": "moli",
+          "issue": "qiansui-19"
+        }
+      },
+      {
+        "image": {
+          "alt": "魔丽舞社千穗20期 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-05.webp"
+        },
+        "caption": "魔丽舞社千穗20期",
+        "issue": {
+          "group": "moli",
+          "issue": "qiansui-20"
+        }
+      },
+      {
+        "image": {
+          "alt": "魔丽舞社千穗定制 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-06.webp"
+        },
+        "caption": "魔丽舞社千穗定制"
+      },
+      {
+        "image": {
+          "alt": "精舞社嘉美1期 的预览图",
+          "width": 618,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-10.webp"
+        },
+        "caption": "精舞社嘉美1期",
+        "issue": {
+          "group": "jingwu",
+          "issue": "jiamei-1"
+        }
+      },
+      {
+        "image": {
+          "alt": "RockMan王妃4期 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-08.webp"
+        },
+        "caption": "RockMan王妃4期"
+      },
+      {
+        "image": {
+          "alt": "炫舞世家格格22期 的预览图",
+          "width": 618,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-07.webp"
+        },
+        "caption": "炫舞世家格格22期"
+      },
+      {
+        "image": {
+          "alt": "假面舞社No65-No6 的预览图",
+          "width": 619,
+          "height": 1100,
+          "src": "images/models/wangfei/qiansui-preview-09.webp"
+        },
+        "caption": "假面舞社No65-No6"
+      }
+    ],
+    "tagOrder": [
+      "moli",
+      "jingwu",
+      "rockman",
+      "xuanwu",
+      "jiamian",
+      "yiwuba"
+    ]
+  }
+]

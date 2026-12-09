@@ -11,17 +11,20 @@
 .catalog-jumps{gap:.9rem;margin:12px 0 14px;font-size:.86rem}.catalog-jumps a{display:inline-block;padding:.18rem .52rem;border:1px solid var(--line);border-radius:5px;text-decoration:none}.catalog-jumps a:hover{border-color:var(--pink)}.catalog-sections{display:block}.catalog-zone{padding:16px 0 22px;border-top:1px solid var(--line);scroll-margin-top:.75rem}.zone-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}.zone-head h3{font-size:clamp(1.85rem,3.2vw,2.35rem);line-height:1.2;margin:0}.zone-head h3 .zone-en{font-size:.62em;font-weight:750;letter-spacing:.06em;color:var(--pink)}.zone-head span,.empty{color:var(--muted);font-size:.88rem}.empty{padding:.35rem 0}.tile:link,.tile:visited{color:var(--ink);text-decoration:none}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.top{gap:18px}.top .brand{flex:none}.top nav{white-space:nowrap}.header-search{flex:0 1 245px;margin-left:auto;position:relative;min-width:0}.header-search input{padding-right:33px;min-height:38px}.header-search input::-webkit-search-cancel-button{display:none}.header-search button{position:absolute;right:3px;top:3px;bottom:3px;padding:0 10px;background:transparent;border:0;font-size:1.1rem;color:var(--muted)}
-@media(max-width:560px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:9px 0 10px}.top nav{grid-row:1;grid-column:2;font-size:.82rem;gap:12px}.header-search{grid-column:1/-1;grid-row:2;margin:0;width:100%}}
+.top{gap:18px}.top .brand{flex:none}.top nav{white-space:nowrap}.catalog-search input{padding-right:33px;min-height:38px}.catalog-search input::-webkit-search-cancel-button{display:none}.catalog-search button{position:absolute;right:3px;top:3px;bottom:3px;padding:0 10px;background:transparent;border:0;font-size:1.1rem;color:var(--muted)}
+@media(max-width:560px){.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:9px 0 10px}.top nav{grid-row:1;grid-column:2;font-size:.82rem;gap:12px}}
 .catalog-zone + .catalog-zone{margin-top:clamp(24px,4vw,48px)}
 #catalog{margin-top:clamp(18px,3vw,34px)}
 #groups .tile{column-gap:12px}.tile-issue-count{flex:none;white-space:nowrap;color:var(--muted);font-size:.78rem;font-weight:500}
 .issue-tile{justify-content:space-between;column-gap:12px}.issue-tile .tile-info{flex:none;white-space:nowrap}#issue-more{margin-top:12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--pink);font:inherit;padding:.4rem .8rem;cursor:pointer}
+.catalog-search{position:relative;max-width:680px}.catalog-search input{min-height:48px;padding-left:15px}.catalog-search input:focus{border-color:var(--pink)}
+.all-updates{font-size:.85rem;flex:none;margin-left:1rem}.recent-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.recent-list li{display:grid;grid-template-columns:3.75rem minmax(0,1fr);gap:.75rem;padding:.68rem .92rem}.recent-list li+li{border-top:1px solid var(--line)}.recent-list time,.recent-list p{color:var(--muted);font-size:.86rem}.recent-list time{font-variant-numeric:tabular-nums}.recent-list p{margin:.16rem 0 0}.issue-results{margin-top:1.1rem}.issue-results h4{margin:0;font-size:1.15rem}.issue-results .zone-en{margin-left:.25rem;color:var(--pink);font-size:.72em;font-weight:750}
+@media(max-width:460px){.recent-list li{grid-template-columns:2.65rem minmax(0,1fr);gap:.45rem;padding:.62rem .68rem}}
 </style>
 </head>
 <body>
 <a class="skip" href="#catalog">跳到目录</a>
-<header><div class="shell top"><a class="brand" href="./"><span>舞</span> 舞团 Wiki</a><form class="header-search input-row" id="header-search" role="search"><label class="sr-only" for="search">搜索模特、舞团或分期</label><input type="search" id="search" placeholder="搜索模特、舞团或分期" autocomplete="off"><button type="button" id="clear" aria-label="清除搜索" hidden>×</button></form><nav aria-label="主导航"><a href="#catalog">目录</a></nav></div></header>
+<header><div class="shell top"><a class="brand" href="./"><span>舞</span> 舞团 Wiki</a><nav aria-label="主导航"><a href="#catalog">目录</a></nav></div></header>
 <main class="shell">
 <section class="hero" aria-labelledby="title">
 <div class="hero-copy"><p class="eyebrow">DANCE GROUP ARCHIVE / 中文档案</p><h1 id="title">舞团档案</h1><p class="intro">从一个团名，找到它的条目与模特资料。</p><a class="primary" href="#catalog">浏览目录 <span aria-hidden="true">↘</span></a></div>
@@ -30,9 +33,17 @@
 <section id="catalog" aria-labelledby="catalog-title">
 <h2 id="catalog-title" class="sr-only" tabindex="-1">模特与舞团目录</h2><span id="count" class="sr-only" aria-live="polite"></span>
 <div class="catalog-sections">
-<section class="catalog-zone" id="models" aria-labelledby="model-title"><div class="zone-head"><h3 id="model-title">模特 <span class="zone-en" lang="en">MODEL</span></h3><span id="model-count" aria-live="polite"></span></div><ul class="grid" id="model-entries"></ul><p class="empty" id="model-empty" hidden>没有匹配的模特。</p></section>
-<section class="catalog-zone" id="issue-results" aria-labelledby="issue-title" hidden><div class="zone-head"><h3 id="issue-title">分期预览 <span class="zone-en" lang="en">PREVIEW</span></h3><span id="issue-count"></span></div><ul class="grid" id="issue-entries"></ul><button type="button" id="issue-more" hidden>显示更多分期</button></section>
+<section class="catalog-zone" id="recent-updates" aria-labelledby="recent-title">
+<div class="zone-head"><h3 id="recent-title">最近更新</h3><a class="all-updates" href="https://github.com/dancewiki/dancewiki.github.io/blob/main/updates.md">完整更新日志</a></div>
+<ul id="recent-list" class="recent-list"><li><time datetime="2026-12-09">12-09</time><div><strong>首页布局</strong><p>栏目改为最近更新、搜索、舞团 GROUP、模特专页；分期预览结果直接显示在搜索框下方。</p></div></li><li><time datetime="2026-12-09">12-09</time><div><strong>首页搜索</strong><p>新增分期预览搜索，可按艺名、期数或舞团查找并直达 181 个已有预览页；保留模特和舞团目录搜索。</p></div></li><li><time datetime="2026-12-09">12-09</time><div><strong>舞团排序</strong><p>首页按本站收录期数从多到少显示，期数相同保留原顺序；各舞团的前后跳转与首页同步。</p></div></li></ul>
+</section>
+<section class="catalog-zone" id="search-tools" aria-labelledby="search-title">
+<div class="zone-head"><h3 id="search-title">搜索</h3></div>
+<form class="catalog-search input-row" id="catalog-search" role="search"><label class="sr-only" for="search">搜索模特、舞团或分期</label><input type="search" id="search" placeholder="搜索模特、舞团或分期" autocomplete="off"><button type="button" id="clear" aria-label="清除搜索" hidden>×</button></form>
+<section class="issue-results" id="issue-results" aria-labelledby="issue-title" hidden><div class="zone-head"><h4 id="issue-title" tabindex="-1">分期预览 <span class="zone-en" lang="en">PREVIEW</span></h4><span id="issue-count"></span></div><ul class="grid" id="issue-entries"></ul><button type="button" id="issue-more" hidden>显示更多分期</button></section>
+</section>
 <section class="catalog-zone" id="groups" aria-labelledby="group-title"><div class="zone-head"><h3 id="group-title">舞团 <span class="zone-en" lang="en">GROUP</span></h3><span id="group-count" aria-live="polite"></span></div><ul class="grid" id="group-entries"></ul><p class="empty" id="group-empty" hidden>没有匹配的舞团。</p></section>
+<section class="catalog-zone" id="models" aria-labelledby="model-title"><div class="zone-head"><h3 id="model-title">模特专页</h3><span id="model-count" aria-live="polite"></span></div><ul class="grid" id="model-entries"></ul><p class="empty" id="model-empty" hidden>没有匹配的模特。</p></section>
 </div>
 <noscript><p>请启用 JavaScript，以使用交互目录和搜索。</p></noscript>
 </section>
@@ -141,9 +152,33 @@ $('issue-more').addEventListener('click',()=>{
   const firstNew=shownIssues;shownIssues+=showBatch;render();
   $('issue-entries').children[firstNew]?.querySelector('a')?.focus();
 });
-$('header-search').addEventListener('submit',event=>{event.preventDefault();render();$('catalog-title').focus({preventScroll:true});$('catalog').scrollIntoView();});
+$('catalog-search').addEventListener('submit',event=>{
+  event.preventDefault();render();
+  if(!$('issue-results').hidden)$('issue-title').focus();
+  else $('search').focus();
+});
 $('clear').addEventListener('click',()=>{$('search').value='';render();$('search').focus();});
 window.addEventListener('hashchange',route);
-render();route();
+async function refreshRecent(){
+  const response=await fetch('./updates.md');
+  if(!response.ok)return;
+  const text=await response.text(), rows=[];
+  let date='';
+  for(const line of text.split(/\r?\n/)){
+    const heading=line.match(/^## (\d{4}-\d{2}-\d{2})\s*$/);
+    if(heading){date=heading[1];continue;}
+    const entry=line.match(/^- \*\*([^*]+)\*\*[:：]\s*(.+)$/);
+    if(date&&entry)rows.push([date,entry[1],entry[2]]);
+    if(rows.length===3)break;
+  }
+  if(rows.length!==3)return;
+  const items=rows.map(([date,title,summary])=>{
+    const li=document.createElement('li'), stamp=document.createElement('time'), body=document.createElement('div'), name=document.createElement('strong'), desc=document.createElement('p');
+    stamp.dateTime=date;stamp.textContent=date.slice(5);name.textContent=title;desc.textContent=summary.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[\x60*]/g,'');
+    body.append(name,desc);li.append(stamp,body);return li;
+  });
+  $('recent-list').replaceChildren(...items);
+}
+render();route();void refreshRecent().catch(()=>{});
 </script>
 </body></html>
